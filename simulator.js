@@ -205,20 +205,22 @@ class RodentSimulator {
             }
         }
         
-        // Ajout de tokens tous les 7 jours (AVANT consommation du jour)
-        // On ajoute uniquement ce qui manque pour revenir à tokensMax
+        // Ajout de stock tous les 7 jours (AVANT consommation du jour)
+        // On raisonne en grammes et on dérive ensuite les tokens pour les coûts
         let tokensAdded = 0;
-        let currentRemainingTokens = remainingTokens;
         let currentRemainingStock = remainingStock;
         
         if (day % 7 === 0 && day > 0) {
-            // Calculer combien de tokens manquent pour atteindre le max
-            // On ne peut pas ajouter plus que tokensMax au total
-            tokensAdded = Math.max(0, this.tokensMax - currentRemainingTokens);
-            currentRemainingTokens = this.tokensMax;
-            // Ajuster le stock en conséquence
-            const stockAdded = tokensAdded * this.tokenWeight;
-            currentRemainingStock = remainingStock + stockAdded;
+            // Stock cible en grammes (plein) : tokensMax * poids d'un sachet
+            const targetStock = this.tokensMax * this.tokenWeight;
+            const stockToAdd = Math.max(0, targetStock - remainingStock);
+            
+            if (stockToAdd > 0) {
+                // Nombre de sachets ajoutés (arrondi au dessus pour ne jamais sous‑estimer)
+                tokensAdded = Math.ceil(stockToAdd / this.tokenWeight);
+                const stockAdded = tokensAdded * this.tokenWeight;
+                currentRemainingStock = remainingStock + stockAdded;
+            }
         }
         
         // ÉTAPE 3 : Distribution de la Nourriture (Hiérarchie)
@@ -254,13 +256,12 @@ class RodentSimulator {
             newTotalConsumedSubordinates = totalConsumedSubordinates + consoSubordonnes;
         }
         
-        // Calcul des tokens restants après consommation
-        const tokensConsumed = Math.floor(totalConsumption / this.tokenWeight);
-        const newRemainingTokens = currentRemainingTokens - tokensConsumed;
+        // Calcul des tokens restants d'après le stock en grammes
+        const newRemainingTokens = Math.floor(newRemainingStock / this.tokenWeight);
         
-        // Tokens disponibles au début du jour (après ajout, avant consommation)
-        // C'est ce qu'on affiche dans le graphique pour voir clairement le remplissage
-        const availableTokens = currentRemainingTokens;
+        // Tokens disponibles pour le graphique : stock en grammes AU DÉBUT du jour
+        // (après réappro éventuel, avant consommation), converti en équivalent sachets
+        const availableTokens = Math.floor(currentRemainingStock / this.tokenWeight);
         
         // Calcul du coût cumulé
         // Le coût est basé uniquement sur les tokens ajoutés et les visites

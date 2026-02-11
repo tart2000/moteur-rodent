@@ -195,7 +195,7 @@ function updateTable(results) {
             <td class="px-4 py-2 text-center">${Math.round(result.aliveDominants)}</td>
             <td class="px-4 py-2 text-center">${Math.round(result.aliveSubordinates)}</td>
             <td class="px-4 py-2 text-center font-semibold">${result.totalAlive}</td>
-            <td class="px-4 py-2 text-center">${result.remainingTokens}</td>
+            <td class="px-4 py-2 text-center">${result.availableTokens}</td>
             <td class="px-4 py-2 text-center ${result.tokensAdded > 0 ? 'font-bold text-blue-600' : ''}">${result.tokensAdded > 0 ? `+${result.tokensAdded}` : '-'}</td>
             <td class="px-4 py-2 text-center">${result.consumption.toFixed(1)}</td>
             <td class="px-4 py-2 text-center">${result.cumulatedDoseDominant.toFixed(2)}</td>
