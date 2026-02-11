@@ -1,0 +1,58 @@
+{
+  "simulation": {
+    "durationDays": 21,
+    "neophobiaDays": 2
+  },
+  "population": {
+    "initialPopulation": 20,
+    "dominanceRatio": 0.3,
+    "ratWeight": 300,
+    "foodCompetition": 0.5,
+    "baseDailyConsumption": 10,
+    "dailyFoodNeed": 15
+  },
+  "products": {
+    "AVK": {
+      "name": "Anticoagulant",
+      "lethalDose": 50,
+      "deathDelay": 5,
+      "stopFeeding": false
+    },
+    "HRP": {
+      "name": "Harmonix",
+      "lethalDose": 50,
+      "deathDelay": 3,
+      "stopFeeding": true
+    }
+  },
+  "defaultUserActions": {
+    "numBoxes": 5,
+    "sachetsPerBox": 4,
+    "gramsPerSachet": 20
+  },
+  "pricing": {
+    "pricePerKg": 0.6,
+    "pricePerToken": 0.12,
+    "costPerVisit": 40,
+    "products": {
+      "AVK": {
+        "standard": {
+          "pricePerToken": 0.12,
+          "pricePerKg": 0.6
+        },
+        "premium": {
+          "pricePerToken": 0.19,
+          "pricePerKg": 0.95
+        }
+      },
+      "HRP": {
+        "pricePerToken": 0.31,
+        "pricePerKg": 1.55
+      },
+      "Monitoring": {
+        "pricePerToken": 0.18,
+        "pricePerKg": 0.9
+      }
+    }
+  }
+}

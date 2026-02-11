@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur d'éradication de rats - ENVU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- En-tête -->
+        <header class="mb-8">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Simulateur d'éradication de rats</h1>
+            <p class="text-gray-600">Simulation biologique avec comportements réels (Néophobie, Hiérarchie, Stop-Feeding)</p>
+        </header>
+
+        <!-- Section Paramètres -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Paramètres de simulation</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                <!-- Durée -->
+                <div>
+                    <label for="durationDays" class="block text-sm font-medium text-gray-700 mb-1">
+                        Nombre de jours
+                    </label>
+                    <input type="number" id="durationDays" min="1" max="100" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Population initiale -->
+                <div>
+                    <label for="initialPopulation" class="block text-sm font-medium text-gray-700 mb-1">
+                        Population initiale
+                    </label>
+                    <input type="number" id="initialPopulation" min="1" max="100" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Poids des rats -->
+                <div>
+                    <label for="ratWeight" class="block text-sm font-medium text-gray-700 mb-1">
+                        Poids des rats (g)
+                    </label>
+                    <input type="number" id="ratWeight" min="1" max="1000" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Ratio de dominance -->
+                <div>
+                    <label for="dominanceRatio" class="block text-sm font-medium text-gray-700 mb-1">
+                        Ratio de dominance (0-1)
+                    </label>
+                    <input type="number" id="dominanceRatio" min="0" max="1" step="0.1" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Nombre de boîtes -->
+                <div>
+                    <label for="numBoxes" class="block text-sm font-medium text-gray-700 mb-1">
+                        Nombre de boîtes
+                    </label>
+                    <input type="number" id="numBoxes" min="1" max="50" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Sachets par boîte -->
+                <div>
+                    <label for="sachetsPerBox" class="block text-sm font-medium text-gray-700 mb-1">
+                        Sachets par boîte
+                    </label>
+                    <input type="number" id="sachetsPerBox" min="1" max="20" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Grammes par sachet -->
+                <div>
+                    <label for="gramsPerSachet" class="block text-sm font-medium text-gray-700 mb-1">
+                        Grammes par sachet
+                    </label>
+                    <input type="number" id="gramsPerSachet" min="1" max="100" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Type de produit -->
+                <div>
+                    <label for="productType" class="block text-sm font-medium text-gray-700 mb-1">
+                        Type de produit
+                    </label>
+                    <select id="productType" 
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="AVK">AVK (Anticoagulant)</option>
+                        <option value="HRP">HRP (Harmonix)</option>
+                    </select>
+                </div>
+
+                <!-- Prix par token -->
+                <div>
+                    <label for="pricePerToken" class="block text-sm font-medium text-gray-700 mb-1">
+                        Prix par sachet (€)
+                    </label>
+                    <input type="number" id="pricePerToken" min="0" step="0.01" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Coût par visite -->
+                <div>
+                    <label for="costPerVisit" class="block text-sm font-medium text-gray-700 mb-1">
+                        Coût par visite (€)
+                    </label>
+                    <input type="number" id="costPerVisit" min="0" step="0.01" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <!-- Bouton de simulation -->
+            <button id="runSimulation" 
+                    class="w-full md:w-auto px-6 py-3 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
+                Lancer la Simulation
+            </button>
+        </section>
+
+        <!-- Section Graphique -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Graphique de simulation</h2>
+            <div class="h-96">
+                <canvas id="chartCanvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Section Tableau -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Résultats étaillés par jour</h2>
+            <div class="overflow-x-auto">
+                <table id="resultsTable" class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jour</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dominants</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subordonnés</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total Rats</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tokens Restants</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tokens Ajoutés</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Consommation (g)</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dose Cum. Dominants (g)</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dose Cum. Subordonnés (g)</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prix Cumulé (€)</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Éradiqué</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <!-- Les lignes seront ajoutées dynamiquement par JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="simulator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
